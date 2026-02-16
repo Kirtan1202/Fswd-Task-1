@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirtan Thakkar | Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-black flex items-center justify-center min-h-screen p-6">
+
+  <!-- Main Container -->
+  <div class="relative bg-white rounded-3xl w-full max-w-6xl min-h-[650px] overflow-hidden shadow-2xl">
+
+    <!-- Gradient Blobs -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    <div class="blob blob4"></div>
+
+    <!-- Navbar -->
+    <nav class="flex justify-center space-x-10 pt-8 font-semibold tracking-wide relative z-10">
+      <button onclick="showSection('home')" class="nav-link text-pink-500">HOME</button>
+      <button onclick="showSection('about')" class="nav-link">ABOUT</button>
+      <button onclick="showSection('skills')" class="nav-link">SKILLS</button>
+      <button onclick="showSection('projects')" class="nav-link">PROJECTS</button>
+      <button onclick="showSection('contact')" class="nav-link">CONTACT</button>
+    </nav>
+
+    <!-- Content Area -->
+    <div class="flex items-center justify-center h-[550px] relative z-10 text-center px-6">
+
+      <!-- Home -->
+      <div id="home" class="section fade">
+        <h1 class="text-6xl font-black mb-6">Kirtan Thakkar</h1>
+        <p class="text-gray-600 max-w-md mx-auto">
+          A passionate Frontend Developer building modern and responsive websites.
+        </p>
+      </div>
+
+      <!-- About -->
+      <div id="about" class="section hidden">
+        <h1 class="text-4xl font-bold mb-6">About Me</h1>
+        <p class="text-gray-600 max-w-lg mx-auto">
+          I am a creative developer specializing in HTML, CSS, Tailwind,
+          and JavaScript. I love building clean, interactive, and modern
+          web applications.
+        </p>
+      </div>
+
+      <!-- Skills -->
+      <div id="skills" class="section hidden">
+        <h1 class="text-4xl font-bold mb-6">My Skills</h1>
+        <div class="flex justify-center gap-6 flex-wrap">
+          <span class="bg-black text-white px-4 py-2 rounded-full">HTML</span>
+          <span class="bg-black text-white px-4 py-2 rounded-full">CSS</span>
+          <span class="bg-black text-white px-4 py-2 rounded-full">Tailwind</span>
+          <span class="bg-black text-white px-4 py-2 rounded-full">JavaScript</span>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div id="projects" class="section hidden">
+        <h1 class="text-4xl font-bold mb-6">Projects</h1>
+        <p class="text-gray-600">
+          Portfolio Website, E-commerce UI, Admin Dashboard, Landing Pages.
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div id="contact" class="section hidden">
+        <h1 class="text-4xl font-bold mb-6">Contact Me</h1>
+        <p class="text-gray-600">Email: kirtanthakkar@email.com</p>
+        <p class="text-gray-600">Phone: +91 123 456 7890</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function showSection(id) {
+
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('hidden');
+        section.classList.remove('fade');
+      });
+
+      // Remove active color
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('text-pink-500');
+      });
+
+      // Show selected section
+      const activeSection = document.getElementById(id);
+      activeSection.classList.remove('hidden');
+      activeSection.classList.add('fade');
+
+      // Highlight active button
+      event.target.classList.add('text-pink-500');
+    }
+  </script>
+
+</body>
+</html>
